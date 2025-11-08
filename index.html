@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Ideation Race</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -61,19 +59,22 @@
 <body class="h-full text-gray-900">
     <div class="container max-w-5xl mx-auto p-4 md:p-8">
         
-        <!-- Header -->
-        <header class="text-center mb-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <!-- Logo -->
-            <img src="pdhub-logo.png" alt="PD Hub Logo" class="w-20 h-20 rounded-full shadow-md" onerror="this.style.display='none'">
-            <!-- Title and Subtitle -->
-            <div class="text-center sm:text-left">
+        <!-- Header --><header class="text-center mb-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <!-- Logo --><img src="pdhub-logo.png" alt="PD Hub Logo" class="w-20 h-20 rounded-full shadow-md" onerror="this.style.display='none'">
+            <!-- Title and Subtitle --><div class="text-center sm:text-left">
                 <h1 class="text-4xl font-bold text-blue-700">AI Ideation Race</h1>
                 <p class="text-lg text-gray-600 mt-2">Practice effective prompting to facilitate ideation.</p>
+                <!-- New Subtitle Added and set to italic --><p class="text-md text-gray-500 mt-1 italic">Created by Panagiotis Domvros, English and Drama Teacher and Teacher Trainer</p>
             </div>
         </header>
 
-        <!-- Scenario Section -->
-        <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
+        <!-- QR Code Section --><section class="bg-white p-6 rounded-lg shadow-lg mb-8 flex flex-col items-center">
+            <h2 class="text-2xl font-semibold mb-3 text-center">Scan to Join!</h2>
+            <p class="text-gray-600 text-center mb-4">Use your phone's camera to scan the QR code below and join the race.</p>
+            <!-- QR code size increased to 400px --><img src="qr.png" alt="QR Code to join the activity" class="rounded-lg shadow-md border border-gray-200" style="width: 400px; height: 400px;" onerror="this.alt='QR code image (qr.png) failed to load. Please ensure the file is in the same folder as this HTML file.'">
+        </section>
+
+        <!-- Scenario Section --><section class="bg-white p-6 rounded-lg shadow-lg mb-8">
             <h2 class="text-2xl font-semibold mb-3">The Scenario</h2>
             <p class="text-gray-700 mb-4">
                 A <strong>B1 student</strong> is frozen. They have to write an essay about <strong>"the environment"</strong> but have "blank page" syndrome.
@@ -91,14 +92,12 @@
                 </blockquote>
                 <blockquote class="border-l-4 border-green-500 p-4 bg-green-50 rounded-r-lg">
                     <p class="font-semibold text-green-800">A "good" prompt:</p>
-                    <!-- Updated prompt text as requested -->
                     <p class="text-green-700 italic">"Act as a tutor. Ask them 5 Socratic questions to help them narrow down the topic of 'the environment' for an essay."</p>
                 </blockquote>
             </div>
         </section>
 
-        <!-- Submission Form -->
-        <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
+        <!-- Submission Form --><section class="bg-white p-6 rounded-lg shadow-lg mb-8">
             <h2 class="text-2xl font-semibold mb-4">Submit Your Prompt</h2>
             <form id="prompt-form">
                 <div class="mb-4">
@@ -115,37 +114,29 @@
             </form>
         </section>
 
-        <!-- Submissions Display Section -->
-        <section>
+        <!-- Submissions Display Section --><section>
             <h2 class="text-3xl font-bold text-center mb-6">Live Submissions</h2>
             
-            <!-- Loading State -->
-            <div id="loading-state" class="flex flex-col items-center justify-center text-gray-500 h-32">
+            <!-- Loading State --><div id="loading-state" class="flex flex-col items-center justify-center text-gray-500 h-32">
                 <div class="spinner mb-4"></div>
                 <p>Connecting to live feed...</p>
             </div>
 
-            <!-- No Submissions State -->
-            <div id="no-submissions" class="text-center text-gray-500 py-10 hidden">
+            <!-- No Submissions State --><div id="no-submissions" class="text-center text-gray-500 py-10 hidden">
                 <p>No prompts submitted yet. Be the first!</p>
             </div>
 
-            <!-- Submissions Grid -->
-            <div id="submissions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Prompts will be injected here by Firebase -->
-            </div>
+            <!-- Submissions Grid --><div id="submissions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Prompts will be injected here by Firebase --></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="text-center text-gray-500 text-sm mt-12">
-            <!-- Logo was moved to the header -->
+        <!-- Footer --><footer class="text-center text-gray-500 text-sm mt-12">
             <p>✨✍️ Created by Panagiotis Domvros, English and Drama Teacher, All Rights Reserved ✍️✨</p>
         </footer>
 
     </div>
 
-    <!-- Modal for feedback -->
-    <div id="feedback-modal" class="modal-backdrop">
+    <!-- Modal for feedback --><div id="feedback-modal" class="modal-backdrop">
         <div class="modal-content text-center">
             <p id="modal-message" class="text-lg mb-6"></p>
             <button id="modal-close-button" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-300">
@@ -154,26 +145,28 @@
         </div>
     </div>
 
-    <!-- Firebase SDK -->
-    <script type="module">
+    <!-- Firebase SDK --><script type="module">
         // --- Firebase Imports ---
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, setLogLevel }
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // --- Firebase Config (from environment) ---
-        // These variables are provided by the environment.
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-ideation-race';
-        let firebaseConfig;
-        try {
-            firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
-        } catch (e) {
-            console.error("Failed to parse Firebase config:", e);
-            firebaseConfig = {}; // Fallback to empty config
-        }
+        // --- Firebase Config (Hardcoded from your input) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyA-z3QgfNuD7joNsnwr-njONsgwqJ27JCc",
+            authDomain: "ai-ideation-race.firebaseapp.com",
+            projectId: "ai-ideation-race",
+            storageBucket: "ai-ideation-race.firebasestorage.app",
+            messagingSenderId: "597571540118",
+            appId: "1:597571540118:web:0bbf53716d987fef095eb7"
+        };
+
+        // This is your project ID, used for the database path
+        const appId = "ai-ideation-race";
         
         // --- DOM Elements ---
-        // Declare variables in the module scope
         let form;
         let teamNameInput;
         let promptInput;
@@ -181,7 +174,6 @@
         let submissionsGrid;
         let loadingState;
         let noSubmissions;
-        // userIdDisplay is removed from the DOM, so we remove it from here.
         let modal;
         let modalMessage;
         let modalCloseButton;
@@ -195,7 +187,7 @@
 
         // --- Modal Functions ---
         function showModal(message) {
-            if (modal) { // Check if modal exists
+            if (modal) {
                 modalMessage.textContent = message;
                 modal.classList.add('visible');
             } else {
@@ -204,7 +196,7 @@
         }
 
         function hideModal() {
-            if (modal) { // Check if modal exists
+            if (modal) {
                 modal.classList.remove('visible');
             }
         }
@@ -217,18 +209,12 @@
          */
         async function initFirebase() {
             try {
-                if (!firebaseConfig.apiKey) {
-                    console.error("Firebase config is missing or invalid.");
-                    if(loadingState) loadingState.innerHTML = "<p>Error: Firebase configuration is missing. Cannot connect to live feed.</p>";
-                    return;
-                }
-                
                 setLogLevel('Debug');
                 app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
                 
-                // Define the collection path
+                // Define the collection path using your project ID
                 const collectionPath = `/artifacts/${appId}/public/data/ideation-race-prompts`;
                 promptsCollectionRef = collection(db, collectionPath);
                 
@@ -237,24 +223,17 @@
                     if (user) {
                         console.log("User authenticated:", user.uid);
                         currentUserId = user.uid;
-                        // We removed the userIdDisplay element, so no need to update it.
                         // Start listening for prompts only after user is authenticated
                         listenForPrompts();
                     } else {
                         console.log("User is not authenticated.");
                         currentUserId = null;
-                        // We removed the userIdDisplay element, so no need to update it.
                     }
                 });
 
-                // Sign in the user
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    console.log("Signing in with custom token...");
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    console.log("Signing in anonymously...");
-                    await signInAnonymously(auth);
-                }
+                // Sign in the user anonymously
+                console.log("Signing in anonymously...");
+                await signInAnonymously(auth);
 
             } catch (error) {
                 console.error("Firebase initialization failed:", error);
@@ -272,19 +251,18 @@
             }
 
             onSnapshot(promptsCollectionRef, (snapshot) => {
-                if(loadingState) loadingState.classList.add('hidden'); // Hide loading state
+                if(loadingState) loadingState.classList.add('hidden');
                 
                 if (snapshot.empty) {
                     if(noSubmissions) noSubmissions.classList.remove('hidden');
-                    if(submissionsGrid) submissionsGrid.innerHTML = ''; // Clear grid
+                    if(submissionsGrid) submissionsGrid.innerHTML = '';
                 } else {
                     if(noSubmissions) noSubmissions.classList.add('hidden');
-                    if(submissionsGrid) submissionsGrid.innerHTML = ''; // Clear grid before re-rendering
+                    if(submissionsGrid) submissionsGrid.innerHTML = '';
                     
                     const docs = snapshot.docs;
 
                     // Sort by createdAt timestamp, newest first
-                    // We'll filter out any docs that don't have a timestamp just in case
                     const sortedDocs = docs
                         .filter(doc => doc.data().createdAt)
                         .sort((a, b) => b.data().createdAt.seconds - a.data().createdAt.seconds);
@@ -311,10 +289,10 @@
             
             const teamName = document.createElement('h3');
             teamName.className = 'text-lg font-semibold text-blue-800';
-            teamName.textContent = data.teamName || 'Anonymous'; // Default to 'Anonymous'
+            teamName.textContent = data.teamName || 'Anonymous';
             
             const promptText = document.createElement('p');
-            promptText.className = 'text-gray-800 mt-2 whitespace-pre-wrap'; // Preserve line breaks
+            promptText.className = 'text-gray-800 mt-2 whitespace-pre-wrap';
             promptText.textContent = data.prompt;
 
             card.appendChild(teamName);
@@ -348,7 +326,7 @@
 
             try {
                 await addDoc(promptsCollectionRef, {
-                    teamName: teamName || 'Anonymous', // Save 'Anonymous' if empty
+                    teamName: teamName || 'Anonymous',
                     prompt: prompt,
                     createdAt: serverTimestamp(),
                     submitterId: currentUserId
@@ -373,8 +351,7 @@
 
         // --- Event Listeners ---
         document.addEventListener('DOMContentLoaded', () => {
-            // --- Initialize DOM Elements ---
-            // Now we assign the elements after the DOM is loaded
+            // Initialize DOM Elements
             form = document.getElementById('prompt-form');
             teamNameInput = document.getElementById('team-name');
             promptInput = document.getElementById('ai-prompt');
@@ -382,13 +359,11 @@
             submissionsGrid = document.getElementById('submissions-grid');
             loadingState = document.getElementById('loading-state');
             noSubmissions = document.getElementById('no-submissions');
-            // userIdDisplay element removed
             modal = document.getElementById('feedback-modal');
             modalMessage = document.getElementById('modal-message');
             modalCloseButton = document.getElementById('modal-close-button');
 
-            // --- Now attach listeners and init firebase ---
-            // Ensure elements exist before adding listeners
+            // Attach listeners
             if(modalCloseButton) {
                 modalCloseButton.addEventListener('click', hideModal);
             }
@@ -396,6 +371,7 @@
                 form.addEventListener('submit', handleSubmit);
             }
 
+            // Start Firebase
             initFirebase();
         });
 
